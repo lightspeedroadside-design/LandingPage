@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lightspeed Roadside Assistance</title>
+  <meta name="description" content="Asistencia en carretera 24/7: grúas, cambio de llantas, arranque, combustible y winch out.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4c-8 6-16 6-24 0v26c0 14 10.7 24.8 24 30 13.3-5.2 24-16 24-30V4c-8 6-16 6-24 0z' fill='none' stroke='%23FFD300' stroke-width='3'/%3E%3Cpath d='M36 6L18 34h12l-2 24 18-28H34l2-24z' fill='%23FFD300'/%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{
+      --yellow:#FFD300;
+      --carbon:#111213;
+      --gray:#A0A0A0;
+      --blue:#2563EB;
+    }
+    /* fallback for users without tailwind (kept minimal) */
+    .container{max-width:72rem;margin:0 auto;padding:0 1rem;}
+  </style>
+</head>
+<body class="min-h-screen text-slate-900 antialiased">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-white/10" style="background:var(--carbon)">
+    <div class="container py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <!-- Isotipo -->
+        <svg viewBox="0 0 64 64" class="w-9 h-9" aria-label="Lightspeed shield bolt">
+          <path d="M32 4c-8 6-16 6-24 0v26c0 14 10.7 24.8 24 30 13.3-5.2 24-16 24-30V4c-8 6-16 6-24 0z" fill="none" stroke="#FFD300" stroke-width="3"></path>
+          <path d="M36 6L18 34h12l-2 24 18-28H34l2-24z" fill="#FFD300"></path>
+        </svg>
+        <div class="leading-tight">
+          <div class="font-extrabold tracking-tight text-xl" style="color:var(--yellow)">LIGHTSPEED</div>
+          <div class="text-xs text-white/80">ROADSIDE ASSISTANCE</div>
+        </div>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-white/80">
+        <a href="#how" class="hover:text-white">Cómo funciona</a>
+        <a href="#services" class="hover:text-white">Servicios</a>
+        <a href="#providers" class="hover:text-white">Proveedores</a>
+        <a href="#download" class="hover:text-white">App</a>
+        <a href="#signin" class="rounded-full px-3 py-1 text-sm font-medium" style="background:var(--yellow);color:var(--carbon)">Ingresar</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden" style="background: radial-gradient(1200px 400px at 20% -10%, rgba(255,211,0,0.2), transparent), var(--carbon)">
+    <div class="container pt-12 pb-20">
+      <div class="flex items-center gap-3 text-white/80 text-xs mb-3">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+        <span>24/7 Nationwide • Verified Providers • Upfront ETAs</span>
+      </div>
+      <h1 class="text-white text-4xl md:text-5xl font-extrabold tracking-tight max-w-3xl">
+        Rapidez que te rescata.
+      </h1>
+      <p class="text-white/80 max-w-2xl mt-3">
+        Asistencia en carretera bajo demanda: cambio de llanta, arranque, combustible, grúa y winch out. Pide ayuda y conecta con el proveedor más cercano.
+      </p>
+
+      <!-- Search -->
+      <div class="mt-6 bg-white rounded-2xl shadow-xl p-3 md:p-4 grid md:grid-cols-[2.2fr,1.6fr,auto] gap-3">
+        <div class="flex items-center gap-2 border rounded-xl px-3 py-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-4.3-4.3M5 11a6 6 0 1 0 12 0A6 6 0 0 0 5 11Z"/></svg>
+          <input id="what" placeholder="¿Qué servicio necesitas? (ej. Tow, Tire, Jump)" class="w-full outline-none" />
+        </div>
+        <div class="flex items-center gap-2 border rounded-xl px-3 py-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21s-6-5.1-6-10a6 6 0 1 1 12 0c0 4.9-6 10-6 10Z"/><circle cx="12" cy="11" r="2"/></svg>
+          <input id="near" placeholder="Ubicación o &quot;cerca de mí&quot;" class="w-full outline-none" />
+          <button id="myloc" class="rounded-lg px-2 py-1 border text-xs flex items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v8m-4-4h8"/><circle cx="12" cy="12" r="10"/></svg>
+            Mi ubicación
+          </button>
+        </div>
+        <button id="searchBtn" class="rounded-xl px-6 py-3 font-semibold" style="background:var(--yellow);color:var(--carbon)">Buscar</button>
+      </div>
+
+      <!-- Quick chips -->
+      <div class="mt-4 flex flex-wrap gap-2 text-xs text-white/90" id="chips"></div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="bg-gray-50 border-t">
+    <div class="container py-12 grid md:grid-cols-3 gap-6">
+      <div class="p-6 rounded-2xl bg-white border">
+        <div class="flex items-center gap-2 text-yellow-500">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92V19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/><path d="M16 3h5v5"/><path d="M10 14 21 3"/></svg>
+          <span class="font-semibold">Describe tu emergencia</span>
+        </div>
+        <p class="text-sm text-gray-600 mt-2">Selecciona servicio y ubicación.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-white border">
+        <div class="flex items-center gap-2 text-yellow-500">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 19 7-7-7-7"/><path d="M5 12h14"/></svg>
+          <span class="font-semibold">Conecta con el más cercano</span>
+        </div>
+        <p class="text-sm text-gray-600 mt-2">Verás precio, ETA y reputación.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-white border">
+        <div class="flex items-center gap-2 text-yellow-500">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 4L3 14h7l-1 6 10-10h-7l1-6z"/></svg>
+          <span class="font-semibold">Resuelto a velocidad luz</span>
+        </div>
+        <p class="text-sm text-gray-600 mt-2">Paga en la app y califica.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services directory -->
+  <section id="services" class="container py-12">
+    <h3 class="text-xl font-bold mb-4">Explorar por servicio</h3>
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-3" id="servicesGrid"></div>
+  </section>
+
+  <!-- Providers list -->
+  <section id="providers" class="container py-12">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-2xl font-bold">Proveedores cercanos</h2>
+      <div class="flex gap-2 text-sm">
+        <button class="rounded-lg px-3 py-1 border" onclick="sortByRating()">Ordenar por rating</button>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4" id="providersGrid"></div>
+  </section>
+
+  <!-- Provider CTA -->
+  <section class="relative" style="background:var(--carbon)">
+    <div class="container py-12 grid md:grid-cols-2 gap-6 items-center text-white">
+      <div>
+        <h3 class="text-2xl font-bold">¿Prestas servicios de asistencia?</h3>
+        <p class="text-white/80 mt-2">Únete a Lightspeed y recibe más trabajos cerca de ti. Sin costos fijos; solo comisión por servicio completado.</p>
+        <div class="mt-4 flex gap-3">
+          <a href="#" class="rounded-xl px-4 py-2 font-semibold" style="background:var(--yellow);color:var(--carbon)">Listar mi negocio</a>
+          <a href="#" class="rounded-xl px-4 py-2 border border-white/20">Ver requisitos</a>
+        </div>
+      </div>
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-6">
+        <div class="text-sm text-white/80">Beneficios</div>
+        <ul class="mt-2 space-y-1 text-sm text-white/90 list-disc ml-5">
+          <li>App de despachos y navegación</li>
+          <li>Pagos rápidos</li>
+          <li>Calificaciones transparentes</li>
+          <li>Herramientas para flotas</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t">
+    <div class="container py-10 grid md:grid-cols-4 gap-6 text-sm">
+      <div>
+        <div class="flex items-center gap-2">
+          <svg viewBox="0 0 64 64" class="w-7 h-7"><path d="M32 4c-8 6-16 6-24 0v26c0 14 10.7 24.8 24 30 13.3-5.2 24-16 24-30V4c-8 6-16 6-24 0z" fill="none" stroke="#FFD300" stroke-width="3"></path><path d="M36 6L18 34h12l-2 24 18-28H34l2-24z" fill="#FFD300"></path></svg>
+          <div class="leading-tight">
+            <div class="font-extrabold tracking-tight" style="color:var(--yellow)">LIGHTSPEED</div>
+            <div class="text-[10px] text-slate-500">ROADSIDE ASSISTANCE</div>
+          </div>
+        </div>
+        <p class="text-gray-600 mt-3">Donde lo necesites, cuando lo necesites.</p>
+        <div class="mt-3 text-xs text-gray-500">© <span id="year"></span> Lightspeed Roadside Inc.</div>
+      </div>
+      <div>
+        <div class="font-semibold mb-2">Compañía</div>
+        <ul class="space-y-1 text-gray-600">
+          <li><a href="#" class="hover:underline">About</a></li>
+          <li><a href="#" class="hover:underline">Careers</a></li>
+          <li><a href="#" class="hover:underline">Press</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-semibold mb-2">Legal</div>
+        <ul class="space-y-1 text-gray-600">
+          <li><a href="#" class="hover:underline">Términos</a></li>
+          <li><a href="#" class="hover:underline">Privacidad</a></li>
+          <li><a href="#" class="hover:underline">Acuerdo de Proveedores</a></li>
+        </ul>
+      </div>
+      <div id="download">
+        <div class="font-semibold mb-2">Get the app</div>
+        <div class="flex gap-2">
+          <div class="h-10 w-28 bg-black/90 rounded"></div>
+          <div class="h-10 w-28 bg-black/90 rounded"></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SERVICES = [
+      { key: "tire",  label: "Tire Change" },
+      { key: "jump",  label: "Jump Start" },
+      { key: "fuel",  label: "Fuel Delivery" },
+      { key: "tow",   label: "Towing" },
+      { key: "winch", label: "Winch Out" },
+    ];
+
+    const PROVIDERS = [
+      { id: 1, name: "RapidTow USA", city: "Dallas, TX", rating: 4.8, reviews: 321, eta: "15–25 min", services: ["tow","winch"], price: "$$" },
+      { id: 2, name: "Lightning Tires Mobile", city: "Phoenix, AZ", rating: 4.6, reviews: 189, eta: "20–35 min", services: ["tire"], price: "$" },
+      { id: 3, name: "JumpStart Pros", city: "Atlanta, GA", rating: 4.9, reviews: 97, eta: "10–20 min", services: ["jump"], price: "$" },
+      { id: 4, name: "FuelRun Express", city: "Chicago, IL", rating: 4.7, reviews: 143, eta: "25–40 min", services: ["fuel"], price: "$$" },
+    ];
+
+    const yearEl = document.getElementById("year");
+    yearEl.textContent = new Date().getFullYear();
+
+    // chips & services grid
+    const chipsEl = document.getElementById("chips");
+    const servicesGrid = document.getElementById("servicesGrid");
+    SERVICES.forEach(s => {
+      const chip = document.createElement("span");
+      chip.className = "inline-flex items-center gap-1 bg-white/10 border border-white/10 rounded-full px-3 py-1";
+      chip.textContent = s.label;
+      chip.addEventListener("click", () => { document.getElementById("what").value = s.label; });
+      chipsEl.appendChild(chip);
+
+      const btn = document.createElement("button");
+      btn.className = "rounded-2xl border p-4 bg-white hover:shadow-sm flex items-center justify-center font-medium";
+      btn.textContent = s.label;
+      btn.addEventListener("click", () => { document.getElementById("what").value = s.label; });
+      servicesGrid.appendChild(btn);
+    });
+
+    // providers render
+    const grid = document.getElementById("providersGrid");
+    function renderProviders(list){
+      grid.innerHTML = "";
+      list.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "rounded-2xl border shadow-sm p-4 bg-white hover:shadow-md transition";
+        card.innerHTML = \`
+          <div class="flex items-start justify-between">
+            <div>
+              <div class="font-semibold text-lg">\${p.name}</div>
+              <div class="text-sm text-gray-500">\${p.city}</div>
+            </div>
+          </div>
+          <div class="mt-2 flex items-center gap-2 text-sm">
+            <span class="inline-flex items-center">
+              <span class="mr-1">⭐</span>\${p.rating.toFixed(1)}
+            </span>
+            <span class="text-xs text-gray-500">(\${p.reviews} reviews)</span>
+            <span class="text-xs text-gray-400">•</span>
+            <span class="text-xs text-gray-700">ETA \${p.eta}</span>
+            <span class="text-xs text-gray-400">•</span>
+            <span class="text-xs text-gray-700">\${p.price}</span>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-2 text-xs">\${p.services.map(k => '<span class="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2 py-1">'+k.toUpperCase()+'</span>').join('')}</div>
+          <div class="mt-4 flex gap-2">
+            <a class="rounded-xl px-4 py-2 font-medium text-white" style="background:var(--blue)">Request</a>
+            <a class="rounded-xl px-4 py-2 font-medium border" href="#">View Profile</a>
+          </div>\`;
+        grid.appendChild(card);
+      });
+    }
+    renderProviders(PROVIDERS);
+
+    function sortByRating(){
+      const sorted = [...PROVIDERS].sort((a,b)=>b.rating - a.rating);
+      renderProviders(sorted);
+    }
+    window.sortByRating = sortByRating;
+
+    // geolocation
+    document.getElementById("myloc").addEventListener("click", () => {
+      if (!navigator.geolocation) { alert("Tu navegador no soporta geolocalización."); return; }
+      navigator.geolocation.getCurrentPosition((pos) => {
+        const { latitude, longitude } = pos.coords;
+        document.getElementById("near").value = latitude.toFixed(4)+", "+longitude.toFixed(4);
+      }, () => alert("No pudimos obtener tu ubicación."));
+    });
+
+    // search action (demo)
+    document.getElementById("searchBtn").addEventListener("click", () => {
+      const what = document.getElementById("what").value.trim().toLowerCase();
+      const near = document.getElementById("near").value.trim();
+      const filtered = what ? PROVIDERS.filter(p => p.services.some(s => s.includes(what.split(' ')[0]))) : PROVIDERS;
+      renderProviders(filtered);
+      showToast(what, near);
+    });
+
+    // toast
+    function showToast(what, near){
+      const div = document.createElement("div");
+      div.className = "fixed bottom-4 left-1/2 -translate-x-1/2 bg-white shadow-xl border rounded-2xl px-4 py-3 text-sm";
+      div.innerHTML = '<div class="font-medium">Búsqueda</div><div class="text-gray-600">Servicio: <span class="font-semibold">'+(what||'')+'</span> • Ubicación: <span class="font-semibold">'+(near||'')+'</span></div>';
+      document.body.appendChild(div);
+      setTimeout(()=>div.remove(), 4000);
+    }
+  </script>
+</body>
+</html>
